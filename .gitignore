@@ -3,6 +3,10 @@ data/
 artifacts/
 cache/
 
+# ---- 数据文件 (parquet 不入库, 含 news/ 下的新闻数据) ----
+*.parquet
+*.pqt
+
 # ---- Python ----
 __pycache__/
 *.py[cod]
