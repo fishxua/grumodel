@@ -36,13 +36,21 @@ import pymysql
 # --------------------------------------------------------------------------- #
 # DB connection helpers
 # --------------------------------------------------------------------------- #
-DB_HOST = "quantstudio.mysql.rds.aliyuncs.com"
-DB_USER = "gjzq"
-DB_PASS = "Sinolink600109!"
-DB_PORT = 3306
+# Credentials are read from environment variables — never hard-code secrets.
+# Set before running:  RDS_HOST / RDS_USER / RDS_PASSWORD  (RDS_PORT optional)
+import os
+
+DB_HOST = os.environ.get("RDS_HOST", "quantstudio.mysql.rds.aliyuncs.com")
+DB_USER = os.environ.get("RDS_USER", "gjzq")
+DB_PASS = os.environ.get("RDS_PASSWORD")
+DB_PORT = int(os.environ.get("RDS_PORT", "3306"))
 
 
 def _connect(database: str) -> pymysql.connections.Connection:
+    if not DB_PASS:
+        raise RuntimeError(
+            "RDS_PASSWORD environment variable is not set — required to connect "
+            "to the research-report database.")
     return pymysql.connect(host=DB_HOST, user=DB_USER, password=DB_PASS,
                            database=database, port=DB_PORT, charset="gbk")
 
